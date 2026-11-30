@@ -91,18 +91,8 @@ export function Dashboard() {
           <div style={{ minWidth: 0 }}>
             <h1>Ciao {utente ? utente.nome.split(' ')[0] : 'Mattia'}</h1>
             <div className="sub data-oggi" style={{ textTransform: 'capitalize' }}>{fmtDataLunga(oggi)}</div>
-            {utente && (
-              <div className="utente-home small muted solo-telefono" title={titoloAccesso}>
-                <UserRound size={14} /> <span>{utente.email}</span>
-              </div>
-            )}
           </div>
           <div className="row" style={{ gap: 2, flexWrap: 'nowrap' }}>
-            {utente && (
-              <button className="btn ghost icona solo-telefono" aria-label="Esci" title="Esci" onClick={esciConConferma}>
-                <LogOut size={20} />
-              </button>
-            )}
             {/* solo telefono: su PC le Impostazioni sono nella barra laterale */}
             <Link to="/impostazioni" className="btn ghost icona solo-telefono" aria-label="Impostazioni" title="Impostazioni">
               <Settings size={20} />

@@ -2,12 +2,44 @@
 // Si apre dalla rotella nella pagina Oggi.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Database, Download, Globe, Moon, Scale, Smartphone, Sun } from 'lucide-react';
+import { ArrowLeft, BookOpen, Database, Download, Globe, LogOut, Mail, Moon, Scale, Smartphone, Sun, UserRound } from 'lucide-react';
+import { useAccesso } from '../components/Accesso';
 import { apertaComeApp, appenaInstallata, installa, installabile, seguiInstallazione, suIPhone } from '../lib/installazione';
 import { useStore } from '../data/store';
 import { CampoNumero } from '../components/ui';
 import { VERSIONE, etichettaVersione } from '../lib/versione';
 import { impostaTema, temaAttuale, type Tema } from '../lib/tema';
+
+/** Utente entrato: nome, cognome, email ed Esci (solo dove c'è la login, cioè sul sito Cloudflare) */
+function Account() {
+  const { utente, senzaRete, esci } = useAccesso();
+  if (!utente) return null;
+  return (
+    <div className="card" style={{ marginTop: 0 }}>
+      <h2>Il tuo account</h2>
+      <div className="list">
+        <div className="item">
+          <UserRound size={18} />
+          <div className="grow">
+            <div className="d">Nome e cognome</div>
+            <div className="t">{utente.nome}</div>
+          </div>
+        </div>
+        <div className="item">
+          <Mail size={18} />
+          <div className="grow">
+            <div className="d">Email</div>
+            <div className="t" style={{ overflowWrap: 'anywhere' }}>{utente.email}</div>
+          </div>
+        </div>
+      </div>
+      {senzaRete && <p className="small muted">Senza rete: accesso verificato l’ultima volta che c’era connessione.</p>}
+      <button className="btn primary pulsante-largo" onClick={() => confirm('Uscire dall’applicazione?') && esci()}>
+        <LogOut size={16} /> Esci
+      </button>
+    </div>
+  );
+}
 
 /** Come è aperta l'app e, se il browser lo consente, pulsante per installarla */
 function StatoInstallazione() {
@@ -133,7 +165,8 @@ export function Impostazioni() {
       </div>
       <div className="grid grid-2">
         <div>
-          <div className="card" style={{ marginTop: 0 }}>
+          <Account />
+          <div className="card impostazioni-aspetto">
             <h2>Aspetto</h2>
             <label className="lbl">Tema</label>
             <div className="tabs tema">
